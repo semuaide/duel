@@ -78,12 +78,38 @@ html, body {
 .top-center {
   font-family: 'Press Start 2P', monospace;
   font-size: 8px;
+  line-height: 1.5;
   color: var(--cream);
   text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   flex: 1;
+}
+
+@media (max-width: 759px) {
+  .top-bar:has(+ .fight-hud) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px;
+  }
+  .top-bar:has(+ .fight-hud) .brand-badge {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .top-bar:has(+ .fight-hud) .top-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .top-bar:has(+ .fight-hud) .top-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    color: var(--gold);
+  }
 }
 
 .top-actions {
@@ -673,7 +699,7 @@ html, body {
 
 .arena-card {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   background: #1a0309;
@@ -701,18 +727,27 @@ html, body {
 .arena-card-name {
   font-family: 'Press Start 2P', monospace;
   font-size: 9px;
+  line-height: 1.6;
   color: var(--gold);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
 }
 
 .arena-card-sub {
   font-size: 15px;
+  line-height: 1.25;
   color: #e8ccb0;
   margin-top: 2px;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
 }
 
 .arena-card-foes {
   font-size: 13px;
+  line-height: 1.25;
   color: var(--cyan);
+  overflow-wrap: anywhere;
 }
 
 .skin-grid {
@@ -903,7 +938,10 @@ html, body {
   font-family: 'Press Start 2P', monospace;
   font-size: 9.5px;
   color: var(--gold);
-  line-height: 1.35;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
 }
 
 .book-author {
@@ -999,7 +1037,7 @@ html, body {
 
 .vault-item {
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 10px;
   align-items: center;
   background: #1a0309;
